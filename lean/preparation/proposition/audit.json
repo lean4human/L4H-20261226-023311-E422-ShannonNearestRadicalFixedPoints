@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A prefix ending at one still fixes the second seed, which does not constrain any pre-seed choice.",
+      "clause": "seeds",
+      "conclusion": "The starting history is [1,2], with the first edge carrying radical two.",
+      "definitions": "The Lean numerals are one and two in the natural number codomain.",
+      "dependencies": "The first seed is used in the history filter even though it has no common divisor greater than one.",
+      "hypotheses": "The seed equalities are conjuncts independent of the bound N and the selection rule.",
+      "nonvacuity": "The first edge product is one times two and its sole prime divisor is two.",
+      "quantifiers": "The conditions fix the values at indices one and two for every prefix bound.",
+      "scope_and_credit": "Both seed values appear in the defining line of the original sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N equal to two the selection condition has no instances. At N equal to three it applies once.",
+      "clause": "start",
+      "conclusion": "For N at least three every position in the interval has a legal minimum.",
+      "definitions": "The predecessor at index n minus one is an ordinary natural index in this interval.",
+      "dependencies": "This bound determines all indices on which admissibility and minimization are required.",
+      "hypotheses": "No selection condition is imposed on either of the two assigned seed values.",
+      "nonvacuity": "At the first choice the preceding term is two and the next value is six.",
+      "quantifiers": "The selection condition ranges over natural indices from three through the prefix bound inclusive.",
+      "scope_and_credit": "The source says n greater than two. The finite abstraction limits only the endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate zero fails positivity. The current value fails because it occurs at n minus one.",
+      "clause": "unused",
+      "conclusion": "A legal move cannot repeat a seed or any previously selected term.",
+      "definitions": "Unused means the candidate differs from every value already chosen, including both seed values.",
+      "dependencies": "The test only reads previously assigned values. It ignores the extension of the total function past N.",
+      "hypotheses": "At a tested step the bound n is at least three, so each seed occurs among the prior positions.",
+      "nonvacuity": "At n equal to five the candidate eight has not appeared in the history [1,2,6,10].",
+      "quantifiers": "The candidate is a positive natural number and prior indices run from one through n minus one.",
+      "scope_and_credit": "The positivity and nonuse tests implement the original instruction to choose an unused number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gcd one fails the strict comparison. Gcd two already satisfies it.",
+      "clause": "common",
+      "conclusion": "A legal pair has a nontrivial common divisor and coprime pairs are excluded.",
+      "definitions": "Gcd strictly greater than one expresses the existence of a shared divisor greater than one.",
+      "dependencies": "This comparison is independent of whether the prospective edge radical is fresh.",
+      "hypotheses": "The immediately preceding positive value is supplied by the seed or by an earlier legal move.",
+      "nonvacuity": "At the fifth step gcd of ten and eight is two, whereas gcd of ten and nine is one.",
+      "quantifiers": "The common-factor condition applies to each positive candidate at each post-seed step.",
+      "scope_and_credit": "The test directly instantiates the shared-factor requirement of the defining line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radical of eighty is ten because the prime support is exactly two and five.",
+      "clause": "radical",
+      "conclusion": "The resulting label retains the prime support of the product and drops prime multiplicities.",
+      "definitions": "The finite set of prime factors contains each prime once. Its product is the squarefree kernel.",
+      "dependencies": "Euclid's lemma gives the support of a product as the union of the individual supports.",
+      "hypotheses": "Positivity of both entries follows from the seeds and the admissibility tests.",
+      "nonvacuity": "For an independent replay the union of the two positive supports yields the least common multiple of their radicals.",
+      "quantifiers": "Each test evaluates a radical at the product of two positive natural values.",
+      "scope_and_credit": "The radical definition agrees with R. Muller's referenced OEIS A007947 and the pinned analogous Lean definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three the seed edge is the sole prior edge. The prospective edge is excluded from the prior list.",
+      "clause": "previous",
+      "conclusion": "A legal move contributes a label different from all already used labels.",
+      "definitions": "The edge at j uses exactly the values at j and j plus one.",
+      "dependencies": "Commutativity of multiplication makes the older formalization's reversed list order irrelevant to label membership.",
+      "hypotheses": "The candidate is tested against every completed earlier edge, including the edge between the seeds.",
+      "nonvacuity": "Before the fifth choice the earlier labels are two, six and thirty, so label ten is fresh.",
+      "quantifiers": "Earlier edge indices start at one and satisfy j plus one strictly less than the current index.",
+      "scope_and_credit": "The strict cutoff formalizes the publication's requirement that the product radical has not occurred before.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At step five distance one yields nine and eleven, both coprime to ten.",
+      "clause": "choice",
+      "conclusion": "No candidate can have strictly smaller distance than the selected value.",
+      "definitions": "Natural distance is the sum of the two truncated differences and equals absolute difference.",
+      "dependencies": "Well-ordering gives a least distance. A minimum over all legal candidates is stronger than a finite sample.",
+      "hypotheses": "The chosen value must itself pass the candidate predicate before its distance is compared.",
+      "nonvacuity": "There is always an eligible candidate using the preceding value times a prime larger than the whole prefix.",
+      "quantifiers": "Every legal positive natural candidate competes at the same step and against the same history.",
+      "scope_and_credit": "The comparator encodes the nearest rule in A394421. A392505 minimizes the candidate's value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distance zero does not arise for a fresh candidate because the current value is already used.",
+      "clause": "tie",
+      "conclusion": "The selected value is at most every other value tied for minimum distance.",
+      "definitions": "Equal natural distances invoke comparison of the candidate values themselves.",
+      "dependencies": "Together the two comparisons imply uniqueness for each legal prefix by antisymmetry.",
+      "hypotheses": "Only an admissible candidate at the same distance triggers the tie branch.",
+      "nonvacuity": "At index eleven both twenty-four and twenty-eight are eligible at distance two from twenty-six.",
+      "quantifiers": "The second comparison ranges over every candidate at the chosen minimum distance.",
+      "scope_and_credit": "The source explicitly prefers the smaller value when a distance tie occurs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices one and two must count, and the upper endpoint was actually computed.",
+      "clause": "limit",
+      "conclusion": "Every index in the stated range is either identified as fixed or excluded by the equivalence.",
+      "definitions": "The same bound governs the underlying valid greedy prefix and the interval of checked indices.",
+      "dependencies": "The conclusion requires the same prefix for all fixed-point comparisons.",
+      "hypotheses": "No comparison at index zero or beyond the stated upper endpoint is required.",
+      "nonvacuity": "The independent replay reached index ten million and found an unequal value there.",
+      "quantifiers": "The fixed-point comparison checks positive indices from one through ten million inclusive.",
+      "scope_and_credit": "The source restricts the four reported fixed points to this finite search interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two initial indices are fixed. The ten-millionth index is not fixed.",
+      "clause": "fixed",
+      "conclusion": "All four displayed fixed points are attained, and every other in-range index is excluded.",
+      "definitions": "Being fixed means literal equality between the sequence value and its index.",
+      "dependencies": "Checking only the four witnesses would not suffice. The run tested the equality at every index.",
+      "hypotheses": "The comparisons use one sequence that obeys the full nearest-choice definition.",
+      "nonvacuity": "The replay produces exactly one, two, two hundred thirty-five and one million three hundred seven thousand nine hundred thirty-nine.",
+      "quantifiers": "The equivalence applies separately to every positive index within the interval.",
+      "scope_and_credit": "The four values match the source's finite fixed-point list, without settling the source's expectation of more.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d82c7fcee8783333d92b9557838bb1273e86cc3b0dc91d5af57af3ef5d79d65",
+  "repository": "lean4human/L4H-20261226-023311-E422-ShannonNearestRadicalFixedPoints",
+  "reviewer_operation": "site-review-Hu01zfULH2AMgd-ew_mLNVLCcmOk500EUfb1-CoWWn4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact equality of value and index at every position through ten million gives the four reported indices 1, 2, 235 and 1307939. The last computed value, 11322804 at index ten million, is not fixed. The Lean equivalence covers both inclusion and exclusion within the same bound. A finite exhaustive classification with separate evidence for each occurrence and the exclusion of all other in-range indices.",
+  "source_digest": "af8b411c73545f539ab001ff274d31364e2a4a1c5615f202b5e0bc7f24da144c",
+  "target_id": "proposition"
+}

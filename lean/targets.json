@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "6bdc3bb203080c2c336d72357f6ffd0131d4cd2e5ae75417dd31e21defc4f829",
-      "source": {
-        "revision": "0d411eee49682d0b4296966d1b779d01e073b16c",
-        "path": "README.md",
-        "sha256": "af8b411c73545f539ab001ff274d31364e2a4a1c5615f202b5e0bc7f24da144c",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through eight, the complete fixed point list in the stated range.",
-        "prior_credit": "Scott R. Shannon recorded the four fixed points in the fourth revision."
-      },
       "reading": {
         "en": {
           "statement": "Among indices $1\\le n\\le10^7$ of Shannon’s nearest unused sequence with a shared factor and new adjacent product radical, $a(n)=n$ holds exactly for $n\\in\\{1,2,235,1307939\\}$.",
@@ -35,7 +23,43 @@
           "title": "香农就近选数的相邻乘积根基数列前一千万项中的不动点",
           "value": "这项计算列出了指定范围内所有恰好落在对角线上的点。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both seeds count. No index after the stated cutoff is tested.",
+        "correspondence": {
+          "conclusion": "The fixed point condition holds exactly at the four listed indices in the interval.",
+          "correspondence": "The equivalence compares each value to its own index and covers both inclusion and exclusion for the full prefix.",
+          "definitions": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+          "hypotheses": "Start with $a(1)=1$ and $a(2)=2$. Write $\\operatorname{rad}(t)$ for the product of the distinct prime divisors of $t$. At step $n\\ge3$ put $u=a(n-1)$. Among unused positive integers $x$ with $\\gcd(x,u)>1$ and\n$$\\operatorname{rad}(xu)\\ne\\operatorname{rad}(a(j)a(j+1))\\quad(1\\le j\\le n-2),$$\nchoose one minimizing $|x-u|$. In a tie choose the smaller integer.",
+          "reviewer": "site-review-Hu01zfULH2AMgd-ew_mLNVLCcmOk500EUfb1-CoWWn4",
+          "scope": "Both seeds count. No index after the stated cutoff is tested.",
+          "source_statement": "Among indices $1\\le n\\le10^7$ of Shannon’s nearest unused sequence with a shared factor and new adjacent product radical, $a(n)=n$ holds exactly for $n\\in\\{1,2,235,1307939\\}$."
+        },
+        "dependencies": "Positive integers, prime factors, finite products, greatest common divisors, natural distance and lists.",
+        "domains": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+        "evidence": {
+          "audit_sha256": "f3eb892e032db5a93c73825ff6dafcd1826273019d899bb432227bc269949ff6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d82c7fcee8783333d92b9557838bb1273e86cc3b0dc91d5af57af3ef5d79d65"
+        },
+        "nonvacuity": "A fresh prime larger than all values in the prefix times the preceding term gives an eligible candidate. Its new prime divisor distinguishes its product radical. The previous value is at least two after the seeds. The finite prefix predicate fixes the smaller value in each tie.",
+        "preparer": "site-publication-0d411eee49682d0b4296966d1b779d01e073b16c",
+        "reviewer": "site-review-Hu01zfULH2AMgd-ew_mLNVLCcmOk500EUfb1-CoWWn4",
+        "source_sha256": "af8b411c73545f539ab001ff274d31364e2a4a1c5615f202b5e0bc7f24da144c",
+        "target_digest": "6bdc3bb203080c2c336d72357f6ffd0131d4cd2e5ae75417dd31e21defc4f829"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through eight, the complete fixed point list in the stated range.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon recorded the four fixed points in the fourth revision.",
+        "revision": "0d411eee49682d0b4296966d1b779d01e073b16c",
+        "sha256": "af8b411c73545f539ab001ff274d31364e2a4a1c5615f202b5e0bc7f24da144c"
+      },
+      "state": "ready",
+      "target_digest": "6bdc3bb203080c2c336d72357f6ffd0131d4cd2e5ae75417dd31e21defc4f829"
     }
   }
 }
