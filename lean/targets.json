@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-023311-E422-ShannonNearestRadicalFixedPoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6bdc3bb203080c2c336d72357f6ffd0131d4cd2e5ae75417dd31e21defc4f829",
+      "source": {
+        "revision": "0d411eee49682d0b4296966d1b779d01e073b16c",
+        "path": "README.md",
+        "sha256": "af8b411c73545f539ab001ff274d31364e2a4a1c5615f202b5e0bc7f24da144c",
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through eight, the complete fixed point list in the stated range.",
+        "prior_credit": "Scott R. Shannon recorded the four fixed points in the fourth revision."
+      },
+      "reading": {
+        "en": {
+          "statement": "Among indices $1\\le n\\le10^7$ of Shannon’s nearest unused sequence with a shared factor and new adjacent product radical, $a(n)=n$ holds exactly for $n\\in\\{1,2,235,1307939\\}$.",
+          "title": "Fixed points among the first ten million terms of Shannon’s nearest radical sequence",
+          "value": "The calculation identifies every exact return to the diagonal within the stated range."
+        },
+        "zh": {
+          "statement": "香农的就近选数数列要求与前项有非平凡公因子，且相邻乘积的根基未曾出现。在 $1\\le n\\le10^7$ 中，恰有 $n\\in\\{1,2,235,1307939\\}$ 满足 $a(n)=n$。",
+          "title": "香农就近选数的相邻乘积根基数列前一千万项中的不动点",
+          "value": "这项计算列出了指定范围内所有恰好落在对角线上的点。"
+        }
+      }
+    }
+  }
 }
